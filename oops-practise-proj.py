@@ -92,11 +92,15 @@ class Facebook:
         self.menu_3()
 
     def wr_a_post(self):
-        
-        
-        
+        title = input("")
+        story = input("")
+        print("your post has been published")
+        print(f"{title}/n {story}")
         self.menu_3()
-
     
-
+    def mess_a_friend(self):
+        message = input("write your message")
+        send_to = input("send message to: ")
+        print("message sent successfully")
+        
 z = Facebook()
