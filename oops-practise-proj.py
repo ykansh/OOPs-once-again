@@ -1,0 +1,42 @@
+#creating an interface like facebook 
+
+class Facebook:
+
+    def __init__(self):
+        self.name = "default"
+        self.username=""
+        self.password=""
+        self.loggedin= False
+        self.menu()
+
+    def menu(self):
+        a= input("""how would you like to proceed 
+        
+        1) press 1 to sign up 
+        2) press 2 to sign in 
+        3) press 3 to write a post 
+        4) press 4 to message a friend 
+        5) press any key to exit
+        """
+        )
+
+        if a=="1":
+            self.signup()
+        elif a=="2":
+            self.signin()
+        elif a=="3":
+            self.wr_a_post()
+        elif a=="4":
+            self.mess_a_friend()
+        else:
+            exit()
+
+    def signup(self):
+        b = input("write your username")
+        self.username = b
+        c = input("enter your password")
+        self.password = c
+        print("you have signed up successfully")
+        self.menu()
+
+z = Facebook()
