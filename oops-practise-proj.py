@@ -38,5 +38,18 @@ class Facebook:
         self.password = c
         print("you have signed up successfully")
         self.menu()
+    
+    def signin(self):
+        d = input("give your username:")
+        e = input("give your password:")
+        if self.username==d and self.password==e:
+            print("you are successfully signed in.")
+        elif self.username!=d and self.password==e:
+            print("One of the credentials is incorrect.")
+        elif self.username==d and self.password!=e:
+                    print("One of the credentials is incorrect.")
+        else:
+            print("incorrect")
+        self.loggedin=True
 
 z = Facebook()
