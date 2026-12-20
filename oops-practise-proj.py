@@ -30,14 +30,34 @@ class Facebook:
             self.mess_a_friend()
         else:
             exit()
-
+    
+    def menu_2(self):
+        a= input("""how would you like to proceed 
+            
+             
+            1) press 1 to sign in 
+            2) press 2 to write a post 
+            3) press 3 to message a friend 
+            4) press any key to exit
+            """
+            )
+    
+        if a=="1":
+            self.signin()
+        elif a=="2":
+            self.wr_a_post()
+        elif a=="3":
+            self.mess_a_friend()
+        else:
+            exit()
+                   
     def signup(self):
         b = input("write your username")
         self.username = b
         c = input("enter your password")
         self.password = c
         print("you have signed up successfully")
-        self.menu()
+        self.menu_2()
     
     def signin(self):
         d = input("give your username:")
@@ -51,5 +71,6 @@ class Facebook:
         else:
             print("incorrect")
         self.loggedin=True
+        self.menu_2() 
 
 z = Facebook()
