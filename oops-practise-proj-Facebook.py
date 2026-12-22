@@ -1,4 +1,7 @@
-#creating an interface like facebook 
+#creating an interface like facebook.
+'''inheritence is not used. Only constructer , encapsulation, static method, Getter & Setter.
+Did by own full. sign - Ansh
+'''
 
 class Facebook:
 
