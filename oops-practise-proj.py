@@ -6,7 +6,7 @@ class Facebook:
         self.name = "default"
         self.username=""
         self.password=""
-        self.loggedin= False
+        self.loggedin=False
         self.menu()
 
     def menu(self):
@@ -82,25 +82,36 @@ class Facebook:
         e = input("give your password: ")
         if self.username==d and self.password==e:
             print("you are successfully signed in.")
+            self.loggedin=True
+            self.menu_3()
         elif self.username!=d and self.password==e:
             print("One of the credentials is incorrect.")
+            self.menu_2()
         elif self.username==d and self.password!=e:
-                    print("One of the credentials is incorrect.")
+            print("One of the credentials is incorrect.")
+            self.menu_2()
         else:
             print("incorrect")
-        self.loggedin=True
-        self.menu_3()
-
+            self.menu_2()
+        
     def wr_a_post(self):
-        title = input("")
-        story = input("")
-        print("your post has been published")
-        print(f"{title}/n {story}")
-        self.menu_3()
+        if self.loggedin==True:
+            title = input("")
+            story = input("")
+            print("your post has been published")
+            print(f"{title}/n {story}")
+            self.menu_3()
+        else:
+            print("You cannot go directly without logging in. Please login!")
+            self.menu_2()
     
     def mess_a_friend(self):
-        message = input("write your message")
-        send_to = input("send message to: ")
-        print("message sent successfully")
+        if self.loggedin==True:
+            message = input("write your message")
+            send_to = input("send message to: ")
+            print("message sent successfully")
+        else:
+            print("You cannot go directly without logging in. Please login!")
+            self.menu_2()
         
 z = Facebook()
