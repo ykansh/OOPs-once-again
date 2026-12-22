@@ -2,13 +2,27 @@
 
 class Facebook:
 
+    __user_id=1
+
     def __init__(self):
+        self.id= Facebook.__user_id
+        Facebook.__user_id +=1
         self.name = "default"
         self.username=""
         self.password=""
         self.loggedin=False
         self.menu()
+ 
+     
+    @staticmethod
+    def get_id():
+        return Facebook.__user_id
 
+    @staticmethod
+    def set_id(x):
+        Facebook.__user_id = x
+
+    
     def menu(self):
         a= input("""how would you like to proceed 
         
