@@ -43,18 +43,18 @@ class Saturday(Wednesday):
     def __init__(self):
         Wednesday.__init__(self)
 
-input = input("What's the day today?\nAnswer:")
-if input == "Monday":
+input = (input("What's the day today?\nAnswer:")).strip().lower()
+if input == "monday":
     Monday()
-elif input == "Tuesday":
+elif input == "tuesday":
     Tuesday()
-elif input == "Wednesday":
+elif input == "wednesday":
     Wednesday()
-elif input == "Thrusday":
+elif input == "thrusday":
     Thrusday()
-elif input == "Friday":
+elif input == "friday":
     Friday()
-elif input == "Saturday":
+elif input == "saturday":
     Saturday()
 else:
-    print("please write in a corresct format")
+    print("please write in a correct format")
