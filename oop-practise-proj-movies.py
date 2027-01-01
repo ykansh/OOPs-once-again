@@ -1,6 +1,7 @@
 class Movie:
     
     watchlist=[]
+    Watched_movies = []
     def __init__(self):
         self.title = ""
         self.genre = ""
@@ -12,12 +13,15 @@ class Movie:
         x = int(input(''' 
         Press 1 to see watch list
         Press 2 to add something to watchlist
+        Press 3 if you have watched the movie and want to capture details. (only for the movies in the watchlist)
         \n--> '''))
 
         if x==1:
             self.Watchlist2()
         elif x==2:
             self.Watchlist()
+        elif x==3:
+            self.Movie()
     
     def Watchlist(self):
         a=input("make your watchlist : ")    
@@ -31,16 +35,25 @@ class Movie:
         self.Menu()
     
     def Movie(self):
-            Movie= Movie.watchlist
+            Moviel= Movie.watchlist
             choose= input("choose your movie : ")
-            for i in Movie:
-                if choose==i:
-                    title = input("Please input your title : ")
-                    self.title = title
-                    year = int(input("Please input your year : "))
-                    self.year = year
-                    genre=input("Please input your genre : ")
-                    self.genre
+            if choose in Moviel:
+                title = input("Please input your title : ")
+                self.title = title
+                year = int(input("Please input your year : "))
+                self.year = year
+                genre=input("Please input your genre : ")
+                self.genre = genre
+                self.status=True
+
+                
+            
+            else:
+                print('''Give correct movie name.
+                Format-> dhurandhar->Dhurandhar \n\n->
+            ''')
+
+            
 
 
 Movie()
