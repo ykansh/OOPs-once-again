@@ -46,7 +46,13 @@ class Movie:
                 self.genre = genre
                 self.status=True
 
-                
+                Movie.Watched_movies.append({
+                                    "title":self.title,
+                                    "year":self.year,
+                                    "genre":self.genre,
+                                    "status":self.status
+                                    }
+                                )
             
             else:
                 print('''Give correct movie name.
