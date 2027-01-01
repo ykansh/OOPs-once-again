@@ -30,7 +30,17 @@ class Movie:
         print(watch_list)
         self.Menu()
     
-    
+    def Movie(self):
+            Movie= Movie.watchlist
+            choose= input("choose your movie : ")
+            for i in Movie:
+                if choose==i:
+                    title = input("Please input your title : ")
+                    self.title = title
+                    year = int(input("Please input your year : "))
+                    self.year = year
+                    genre=input("Please input your genre : ")
+                    self.genre
 
 
 Movie()
