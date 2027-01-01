@@ -1,36 +1,43 @@
 class Movie:
+    
+    watchlist=[]
     def __init__(self):
         self.title = ""
         self.genre = ""
         self.year = ""
         self.status = False
+        self.Menu()
 
-    def Dhurandhar(self):
-        self.title="Dhurandhar"
-        self.genre="Action"
-        self.year = "jan-2026"
-        self.status=False
-    def Inception(self):
-        self.title="Inception"
-        self.genre="Sci-fi"
-        self.year = "jan-2027"
-        self.status=False
-    def Babys_day_out(self):
-        self.title="Baby's Day Out"
-        self.genre="Fiction"
-        self.year = "2010s"
-        self.status=False
-    def Dhurandhar_2(self):
-        self.title="Dhurandhar:Revenge"
-        self.genre="Action"
-        self.year = "Mar-2026"
-        self.status=False
+    def Menu(self):
+        x = int(input(''' 
+        Press 1 to see watch list
+        Press 2 to add something to watchlist
+        \n--> '''))
+
+        if x==1:
+            self.Watchlist2()
+        elif x==2:
+            self.Watchlist()
+    
+    def Watchlist(self):
+        a=input("make your watchlist : ")    
+        b=Movie.watchlist
+        b.append(a)
+        self.Menu()
+    
+    def Watchlist2(self):
+        watch_list= Movie.watchlist
+        print(watch_list)
+        self.Menu()
+    
+    
+
 
 Movie()
 
 
 
-watchlist = ["Dhurandhar" , "Inception" , "Baby's_day_out" , "Dhurandhar_2"]
-for i in watchlist:
-    a = Movie()
-    a.i()
+# watchlist = ["Dhurandhar" , "Inception" , "Baby's_day_out" , "Dhurandhar_2"]
+# for i in watchlist:
+#     a = Movie()
+#     a.i()
