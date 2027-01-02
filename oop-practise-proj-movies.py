@@ -1,3 +1,8 @@
+'''
+made by myself everything.
+simple one this is moving to intermediate.
+
+'''
 class Movie:
     
     watchlist=[]
@@ -49,31 +54,34 @@ class Movie:
         Watchedl=Movie.Watched_movies
         Moviel= Movie.watchlist
         choose= input("choose your movie : ")
-        if choose in Moviel:
-            title = input("Please input your title : ").strip().lower()
-            self.title = title
-            year = int(input("Please input your year : ")).strip().lower()
-            self.year = year
-            genre=input("Please input your genre : ").strip().lower()
-            self.genre = genre
-            self.status=True
-            if title=="" or genre=="" or year=="":    
-                print("share all details.")
-            else:
-                if title not in Watchedl:
-                    Movie.Watched_movies.append({
-                                        "title":self.title,
-                                        "year":self.year,
-                                        "genre":self.genre,
-                                        "status":self.status
-                                        }
-                                    )
+        try:
+            if choose in Moviel:
+                title = input("Please input your title : ").strip().lower()
+                self.title = title
+                year = int(input("Please input your year : "))
+                self.year = year
+                genre=input("Please input your genre : ").strip().lower()
+                self.genre = genre
+                self.status=True
+                if title=="" or genre=="":    
+                    print("share all details.")
                 else:
-                    print("Duplicate it is!")
-        else:
-            print('''Give correct movie name.
-            Format-> dhurandhar->Dhurandhar \n\n->
-        ''')
+                    if title not in [movie["title"] for movie in Watchedl]:        #for movie in Watchedl:
+                        Movie.Watched_movies.append({                              #    print(movie["title"])
+                                            "title":self.title,                   #just this asked by gpt
+                                            "year":self.year,
+                                            "genre":self.genre,
+                                            "status":self.status
+                                            }
+                                        )
+                    else:
+                        print("Duplicate it is!")
+            else:
+                print('''Give correct movie name.
+                Format-> dhurandhar->Dhurandhar \n\n->
+            ''')
+        except ValueError:
+            print("Gotta write year too lil bro.")        
         self.Menu()
     
     
